@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "enhanced_ui_gallery",
+  "version": "1.0.0",
+  "name": "Enhanced UI Gallery",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.github.kdgaming0.enhancedui.gallery.GalleryMod"
+    ],
+    "fabric-client-gametest": [
+      "com.github.kdgaming0.enhancedui.gallery.GalleryTest"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "GPL-3.0-or-later"
+
+[[mods]]
+modId = "${id}"
+version = "${version}"
+displayName = "${name}"
+authors = "Kd_Gaming1"
+description = "Shared menu widgets and textures of the Enhanced mods. Comes bundled with them."
+
+[[dependencies.${id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${loader},)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.${id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft}"
+ordering = "NONE"
+side = "CLIENT"

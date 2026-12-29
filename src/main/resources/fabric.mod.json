@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "Shared menu widgets and textures of the Enhanced mods. Comes bundled with them.",
+  "authors": [
+    "Kd_Gaming1"
+  ],
+  "license": "GPL-3.0-or-later",
+  "environment": "client",
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "minecraft": "${minecraft}",
+    "fabric-api": "*"
+  },
+  "custom": {
+    "modmenu": {
+      "badges": [
+        "library"
+      ]
+    }
+  }
+}
