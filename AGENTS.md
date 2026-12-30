@@ -20,13 +20,14 @@ Gradle projects are named `<minecraft>-<loader>`, e.g. `:26.4-fabric`, `:26.1-ne
 | `./gradlew :26.4-fabric:runGallery` | Starts the game with the gallery; join a world and press G |
 | `./gradlew :26.4-fabric:runGalleryTest` | Drives the gallery in the real game with mouse and keyboard; screenshots go to `build/gallery/<project>` |
 | `./gradlew publishToMavenLocal` | Makes `com.github.kdgaming0:enhanced-ui-<loader>:<version>+<minecraft>` available to the mods on this PC |
+| `./gradlew publish` | Releases all 8 to `https://maven.kdhub.dev/releases` after the tests, then tags the commit as `v<mod.version>` and pushes the tag. Needs everything committed. Only when the user asks: a released version can never be changed |
 
 The gallery tasks exist only in the Fabric projects. There is no linter.
 
 ## Hard constraints
 
 - **Public API is append-only.** The game loads only the newest copy of this library for all mods, so once a mod has been released with it, never rename or remove a public method or texture. Raise `mod.version` in `stonecutter.properties.toml` for every release.
-- **Jar size limit** of 150,000 bytes (`maxJarSize` in both `build.*.gradle.kts`), enforced by `check`. Simplify something before raising it.
+- **Jar size limit** of 150,000 bytes without the license text (`maxJarSize` in both `build.*.gradle.kts`), enforced by `check`. Simplify something before raising it.
 - No dependency on Fabric API in `src/main`; only the gallery uses it. `NeoForgeEntrypoint` is an intentionally empty class that NeoForge requires.
 - What only makes sense in one mod belongs in that mod, by extending these classes there.
 - **Only the main building blocks belong here.** Do not add a part for what a few lines with the existing ones can do, such as a reset button, a button that says "Copied!", or an item grid (`ItemGridPage` in the gallery builds one from `UiVirtualList`).

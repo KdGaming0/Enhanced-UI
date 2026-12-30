@@ -1,3 +1,5 @@
+import java.util.zip.ZipFile
+
 plugins {
     id("net.neoforged.moddev")
     `maven-publish`
@@ -35,7 +37,10 @@ java {
     }
 }
 
-// `publishToMavenLocal` puts it in ~/.m2 as com.github.kdgaming0:enhanced-ui-neoforge:<version>+<minecraft>
+// Published as com.github.kdgaming0:enhanced-ui-neoforge:<version>+<minecraft>
+//   publishToMavenLocal   puts it in ~/.m2, to try a version that is not finished
+//   publish               releases it and tags the commit, see stonecutter.gradle.kts. Raise mod.version first.
+//                         The login is kdhubUsername and kdhubPassword in ~/.gradle/gradle.properties
 publishing {
     publications.register<MavenPublication>("library") {
         groupId = property("mod.group") as String
@@ -43,7 +48,14 @@ publishing {
         version = "${property("mod.version")}+${sc.current.project.substringBeforeLast('-')}"
         from(components["java"])
     }
+    repositories.maven("https://maven.kdhub.dev/releases") {
+        name = "kdhub"
+        credentials(PasswordCredentials::class)
+    }
 }
+
+// Never releases something that does not pass the tests
+tasks.withType<PublishToMavenRepository>().configureEach { dependsOn(":checkRelease") }
 
 tasks {
     withType<JavaCompile>().configureEach {
@@ -52,6 +64,12 @@ tasks {
 
     test {
         useJUnitPlatform()
+    }
+
+    // The GPL has to come with every copy. The name says whose it is, since mods can have one too.
+    jar {
+        val licenseName = "LICENSE_${base.archivesName.get()}"
+        from(rootProject.file("LICENSE")) { rename { licenseName } }
     }
 
     processResources {
@@ -75,13 +93,17 @@ tasks {
 }
 
 // Every mod ships this whole library, so it has to stay small. Remove or simplify something before raising this.
+// The license text does not count, since it has to be in there.
 val maxJarSize = 150_000L
 val checkJarSize by tasks.registering {
     val jarFile = tasks.jar.flatMap { it.archiveFile }
     val limit = maxJarSize
     inputs.file(jarFile)
     doLast {
-        val size = jarFile.get().asFile.length()
+        val license = ZipFile(jarFile.get().asFile).use { jar ->
+            jar.entries().asSequence().filter { it.name.startsWith("LICENSE") }.sumOf { it.compressedSize }
+        }
+        val size = jarFile.get().asFile.length() - license
         check(size <= limit) { "The jar is $size bytes, and the limit is $limit" }
         println("${jarFile.get().asFile.name}: $size of $limit bytes")
     }
