@@ -176,11 +176,11 @@ public final class UiButton extends UiWidget {
         if (selected || switchedOn) {
             return theme.colors().textSelected(); // Also while hovered, so it stays clear what is on.
         }
+        if (variant == Variant.DANGER) {
+            return hovered ? theme.colors().dangerHovered() : theme.colors().danger();
+        }
         if (hovered) {
             return theme.colors().textStrong();
-        }
-        if (variant == Variant.DANGER) {
-            return theme.colors().danger();
         }
         return gold ? theme.colors().textSelected() : theme.colors().text();
     }

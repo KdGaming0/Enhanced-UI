@@ -22,6 +22,13 @@ class UiColorTest {
     }
 
     @Test
+    void mixesAndKeepsTheOpacity() {
+        assertEquals(0xFFFF8080, UiColor.mix(0xFFFF0000, 0xFFFFFFFF, 0.5f));
+        assertEquals(0x40FF5555, UiColor.mix(0x40FF5555, 0xFF000000, 0));
+        assertEquals(0x40000000, UiColor.mix(0x40FF5555, 0xFF000000, 1));
+    }
+
+    @Test
     void everyColorSurvivesTheRoundTrip() {
         for (int red = 0; red <= 255; red += 5) {
             for (int green = 0; green <= 255; green += 5) {

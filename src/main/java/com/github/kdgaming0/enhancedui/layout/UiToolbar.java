@@ -27,12 +27,18 @@ public final class UiToolbar {
     }
 
     private final UiScreen screen;
-    private int left = MARGIN;
+    private int left;
     private int right;
 
     public UiToolbar(UiScreen screen) {
+        this(screen, 0, screen.width);
+    }
+
+    /** For a menu that does not use the whole width of a big screen. */
+    public UiToolbar(UiScreen screen, int x, int w) {
         this.screen = screen;
-        this.right = screen.width - MARGIN;
+        this.left = x + MARGIN;
+        this.right = x + w - MARGIN;
     }
 
     /** How much is left between both ends. */

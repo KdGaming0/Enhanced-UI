@@ -66,6 +66,18 @@ public final class UiColor {
                 | Math.round((blue + low) * 255);
     }
 
+    /** Moves red, green and blue towards {@code other} by {@code amount}, from 0 to 1. Keeps the opacity. */
+    public static int mix(int argb, int other, float amount) {
+        return (argb & 0xFF000000)
+                | mixPart(argb >> 16, other >> 16, amount) << 16
+                | mixPart(argb >> 8, other >> 8, amount) << 8
+                | mixPart(argb, other, amount);
+    }
+
+    private static int mixPart(int from, int to, float amount) {
+        return Math.round((from & 0xFF) * (1 - amount) + (to & 0xFF) * amount);
+    }
+
     /** {@code #RRGGBB}, or {@code #AARRGGBB} with opacity. */
     public static String toHex(int color, boolean withOpacity) {
         return withOpacity

@@ -24,24 +24,26 @@ Join a world and press G. Hover over a part to see when to use it, and click its
 
 ## Using it in your mod
 
-It isn't on a public Maven, so clone this repo and install it locally first. You need Java 25.
+Add the repository:
 
-```
-./gradlew publishToMavenLocal
+```kotlin
+repositories {
+    maven("https://maven.kdhub.dev/releases")
+}
 ```
 
-Then add `mavenLocal()` to your repositories and bundle the library with your mod.
+Then bundle the library with your mod.
 
 Fabric:
 
 ```kotlin
-include(implementation("com.github.kdgaming0:enhanced-ui-fabric:0.1.0+26.4")!!)
+include(implementation("com.github.kdgaming0:enhanced-ui-fabric:0.1.1+26.4")!!)
 ```
 
 NeoForge:
 
 ```kotlin
-jarJar(implementation("com.github.kdgaming0:enhanced-ui-neoforge:0.1.0+26.4")!!)
+jarJar(implementation("com.github.kdgaming0:enhanced-ui-neoforge:0.1.1+26.4")!!)
 ```
 
 The part after the `+` is the Minecraft version: `26.1`, `26.2`, `26.3` or `26.4`.
@@ -92,11 +94,14 @@ live preview, and a good one to copy from.
 
 ## Working on the library
 
+You need Java 25.
+
 | Command | |
 |---|---|
 | `./gradlew :26.4-fabric:test` | Quick unit tests |
 | `./gradlew build` | Builds and tests every version, and checks that the jars stay under 150 kB |
 | `./gradlew :26.4-fabric:runGalleryTest` | Clicks through the gallery in a real game and saves screenshots in `build/gallery` |
+| `./gradlew publishToMavenLocal` | Installs it on your own PC, to try a change in a mod before it's released. Add `mavenLocal()` to that mod's repositories |
 
 The gallery test uses your clipboard, so don't run two at the same time.
 

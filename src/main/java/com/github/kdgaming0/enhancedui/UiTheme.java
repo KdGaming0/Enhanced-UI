@@ -43,7 +43,13 @@ public final class UiTheme {
             int line,
             int hoverFill,
             int cover,
-            boolean textShadow) {}
+            boolean textShadow) {
+
+        /** A little closer to {@link #textStrong}, like hovered text on other buttons. More would make it pink. */
+        public int dangerHovered() {
+            return UiColor.mix(danger, textStrong, 0.15f);
+        }
+    }
 
     /** For everything on a dark background in every mode, such as text fields and text over the world. */
     public static final Colors ON_DARK = new Colors(
