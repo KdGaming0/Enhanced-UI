@@ -14,7 +14,8 @@ import net.minecraft.network.chat.MutableComponent;
 
 /**
  * List entries that can be dragged into another order, or moved with Alt and the arrow keys. It shows the new order by
- * itself, and only reports a move once the mouse is released, so a whole drag is one change.
+ * itself, and reports a move once the mouse is released, so a whole drag is one change. A preview beside the list can
+ * follow the drag with {@link Listener#onDrag}.
  */
 public final class UiReorderRows extends UiWidget {
 
@@ -22,6 +23,13 @@ public final class UiReorderRows extends UiWidget {
 
         /** The entry at {@code from} is now at {@code to}. See {@link #moved}. */
         void onMove(int from, int to);
+
+        /**
+         * The entry from {@code from} is at {@code to} for now, while it is still being dragged. This is only for showing
+         * it elsewhere too, so do not save it or rebuild the widgets. {@code to} is {@code from} again when the entry is
+         * back at its place, also after Esc. Otherwise {@link #onMove} follows, which is all that the keyboard calls.
+         */
+        default void onDrag(int from, int to) {}
 
         /** An entry was clicked without dragging it. */
         default void onPress(int index) {}
@@ -140,6 +148,7 @@ public final class UiReorderRows extends UiWidget {
         if (index != at) {
             rows.add(index, rows.remove(at));
             at = index;
+            listener.onDrag(from, index);
         }
     }
 

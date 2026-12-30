@@ -37,13 +37,13 @@ Then bundle the library with your mod.
 Fabric:
 
 ```kotlin
-include(implementation("com.github.kdgaming0:enhanced-ui-fabric:0.1.1+26.4")!!)
+include(implementation("com.github.kdgaming0:enhanced-ui-fabric:0.1.2+26.4")!!)
 ```
 
 NeoForge:
 
 ```kotlin
-jarJar(implementation("com.github.kdgaming0:enhanced-ui-neoforge:0.1.1+26.4")!!)
+jarJar(implementation("com.github.kdgaming0:enhanced-ui-neoforge:0.1.2+26.4")!!)
 ```
 
 The part after the `+` is the Minecraft version: `26.1`, `26.2`, `26.3` or `26.4`.

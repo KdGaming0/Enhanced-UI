@@ -14,6 +14,8 @@ import net.minecraft.world.item.Items;
 final class RowsPage {
 
     static final List<String> ORDER = List.of("First", "Second", "Third", "Fourth", "Fifth");
+    /** What the row below the list that can be reordered says. */
+    static String shownFirst = "";
 
     private RowsPage() {}
 
@@ -52,11 +54,19 @@ final class RowsPage {
 
         c.begin("Your own order", text("Drag to reorder"));
         List<String> order = c.screen.get("order", ORDER);
+        UiRowContent first = new UiRowContent(text("First right now"));
+        showFirst(first, order);
         c.cards.reorderRows("order", text("Your own order"),
                 order.stream().map(name -> new UiRowContent(text(name))).toList(), new UiReorderRows.Listener() {
                     @Override
                     public void onMove(int from, int to) {
                         c.screen.set("order", UiReorderRows.moved(c.screen.get("order", ORDER), from, to));
+                        showFirst(first, c.screen.get("order", ORDER));
+                    }
+
+                    @Override
+                    public void onDrag(int from, int to) {
+                        showFirst(first, UiReorderRows.moved(c.screen.get("order", ORDER), from, to));
                     }
 
                     @Override
@@ -65,7 +75,10 @@ final class RowsPage {
                     }
                 }).setSelected(order.indexOf(c.screen.get("opened", "")));
         c.cards.endRows();
+        c.cards.row("first", first, _ -> {});
+        c.cards.endRows();
         c.code("cards.reorderRows(key, name, rows, listener)");
+        c.code("listener.onDrag(from, to) for a preview");
         c.code("UiReorderRows.moved(list, from, to)");
         c.end();
 
@@ -75,6 +88,12 @@ final class RowsPage {
         c.code("cards.row(key, content, onPress).setSelected(on)");
         c.code("cards.endRows()");
         c.end();
+    }
+
+    /** Follows a drag, like the preview of a mod would. */
+    private static void showFirst(UiRowContent row, List<String> order) {
+        shownFirst = order.getFirst();
+        row.withInfo(text(shownFirst));
     }
 
     private static void row(GalleryCards c, String name, String code, UiRowContent content) {

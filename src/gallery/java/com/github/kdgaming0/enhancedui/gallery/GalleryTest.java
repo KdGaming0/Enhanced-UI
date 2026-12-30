@@ -208,6 +208,7 @@ public final class GalleryTest implements FabricClientGameTest {
         moveToRow(list, 2);
         picture("open-reorder");
         check(is(g -> order(g).equals(RowsPage.ORDER)), "a drag changes nothing until the mouse is released");
+        check(is(_ -> RowsPage.shownFirst.equals("Second")), "but a preview follows it");
         releaseMouse();
         check(is(g -> order(g).equals(List.of("Second", "Third", "First", "Fourth", "Fifth"))), "a drag moves an entry");
         undoKey();
@@ -221,6 +222,16 @@ public final class GalleryTest implements FabricClientGameTest {
         releaseMouse();
         check(shown() == gallery && is(g -> order(g).equals(RowsPage.ORDER) && g.get("opened", "").isEmpty()),
                 "Esc only cancels the drag");
+        check(is(_ -> RowsPage.shownFirst.equals("First")), "and takes back the preview");
+        moveToRow(list, 0);
+        holdMouse();
+        moveToRow(list, 3);
+        check(is(_ -> RowsPage.shownFirst.equals("Second")), "the preview follows the next drag");
+        context.runOnClient(_ -> gallery.refresh());
+        check(is(_ -> RowsPage.shownFirst.equals("First")), "a rebuild during a drag takes it back too");
+        releaseMouse();
+        check(is(g -> order(g).equals(RowsPage.ORDER)), "and nothing is moved after that");
+        list = reorderList();
 
         moveToRow(list, 1);
         pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
